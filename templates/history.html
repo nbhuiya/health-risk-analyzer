@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Your History</h2>
+
+{% if records and records|length > 0 %}
+
+<div class="table-container">
+
+    <table border="1" cellpadding="8" cellspacing="0" style="width:100%; background:white;">
+        <tr>
+            <th>Date</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>BMI</th>
+            <th>Exercise</th>
+            <th>Smoking</th>
+            <th>Alcohol</th>
+            <th>Risk Score</th>
+            <th>Level</th>
+        </tr>
+
+        {% for row in records %}
+        <tr>
+            <td>{{ row[13] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ "%.1f"|format(row[4]|float) }}</td>
+            <td>{{ row[5] }}</td>
+            <td>{{ row[6] }}</td>
+            <td>{{ row[7] }}</td>
+            <td>{{ "%.2f"|format(row[11]|float) }}</td>
+            <td>{{ row[12] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+</div>
+
+{% else %}
+<p>No history available yet.</p>
+{% endif %}
+
+{% endblock %}

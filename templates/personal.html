@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Personal Details</h2>
+        <p>Enter basic information before health analysis</p>
+
+        <form action="/step2" method="POST">
+
+            <!-- NAME -->
+            <div class="form-group">
+                <label>Person Name:</label>
+                <input type="text" name="person_name" placeholder="Enter name" required>
+            </div>
+
+            <!-- SEX -->
+            <div class="form-group">
+                <label>Sex:</label>
+                <select name="Sex" required>
+                    <option value="">-- Select --</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                    <option value="Not mentioned">Prefer not to say</option>
+                </select>
+            </div>
+
+            <!-- AGE -->
+            <div class="form-group">
+                <label>Age Category:</label>
+                <select name="Age_Category" required>
+                    <option value="">-- Select --</option>
+                    <option value="5-12">5-12</option>
+                    <option value="13-17">13-17</option>
+                    <option value="18-24">18-24</option>
+                    <option value="25-29">25-29</option>
+                    <option value="30-34">30-34</option>
+                    <option value="35-39">35-39</option>
+                    <option value="40-44">40-44</option>
+                    <option value="45-49">45-49</option>
+                    <option value="50-54">50-54</option>
+                    <option value="55-59">55-59</option>
+                    <option value="60-64">60-64</option>
+                    <option value="65+">65+</option>
+                </select>
+            </div>
+
+            <!-- BUTTON -->
+            <button type="submit">Continue</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

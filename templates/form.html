@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<header class="hero">
+</header>
+
+    <form action="/submit" method="POST">
+
+        <div>
+            <h2>Enter Your Health & Lifestyle Details</h2>
+
+            <div class="form-group">
+                <label>Height</label>
+
+                <div class="input-with-unit">
+                    <input
+                        type="number"
+                        id="height"
+                        name="Height_value"
+                        step="0.1"
+                        required
+                        oninvalid="this.setCustomValidity('Input a valid height')"
+                        oninput="this.setCustomValidity('')"
+                    >
+
+                    <select name="height_unit" id="height_unit">
+                        <option value="cm">cm</option>
+                        <option value="ft">ft</option>
+                    </select>
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                <label>Weight</label>
+
+                <div class="input-with-unit">
+                    <input
+                        type="number"
+                        id="weight"
+                        name="Weight_value"
+                        step="0.1"
+                        required
+                        oninvalid="this.setCustomValidity('Input a valid weight')"
+                        oninput="this.setCustomValidity('')"
+                    >
+
+                    <select name="weight_unit" id="weight_unit">
+                        <option value="kg">kg</option>
+                        <option value="lbs">lbs</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Routine Checkup:</label>
+                <select name="Checkup" required>
+                    <option value="Never">Never</option>
+                    <option value="Within past year">Within past year</option>
+                    <option value="Within past 2 years">Within past 2 years</option>
+                    <option value="5 or more years ago">5 or more years ago</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Exercise level:</label>
+                <select name="Exercise" required>
+                    <option value="Never">Never</option>
+                    <option value="1-2 days/week">1-2 days/week</option>
+                    <option value="3-5 days/week">3-5 days/week</option>
+                    <option value="Daily">Daily</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Smoking history:</label>
+                <select name="Smoking_History" required>
+                    <option value="Never">Never</option>
+                    <option value="Former">Former</option>
+                    <option value="Current">Current</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Alcohol consumption:</label>
+                <select name="Alcohol_Consumption" required>
+                    <option value="Null">Null</option>
+                    <option value="Low">Low</option>
+                    <option value="Moderate">Moderate</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Fruit (per day):</label>
+                <input type="number" name="Fruit_Consumption" min="0" max="10" required>
+            </div>
+
+            <div class="form-group">
+                <label>Green Vegetables (per day):</label>
+                <input type="number" name="Green_Vegetables_Consumption" min="0" max="10" required>
+            </div>
+
+            <div class="form-group">
+                <label>Fried Food (per week):</label>
+                <input type="number" name="Fried_Food_Consumption" min="0" max="20" required>
+            </div>
+        </div>
+
+        <button type="submit">Analyse My Heart Risk</button>
+    </form>
+</div>
+
+<script>
+
+const heightInput = document.getElementById("height");
+const heightUnit = document.getElementById("height_unit");
+
+function updateHeightValidation() {
+
+    if (heightUnit.value === "cm") {
+
+        heightInput.min = 50;
+        heightInput.max = 250;
+
+    } else if (heightUnit.value === "ft") {
+
+        heightInput.min = 2;
+        heightInput.max = 9;
+
+    }
+
+}
+
+heightUnit.addEventListener("change", updateHeightValidation);
+
+updateHeightValidation();
+
+</script>
+
+
+<script>
+
+const weightInput = document.getElementById("weight");
+const weightUnit = document.getElementById("weight_unit");
+
+function updateWeightValidation() {
+
+    if (weightUnit.value === "kg") {
+
+        weightInput.min = 10;
+        weightInput.max = 250;
+
+    } else if (weightUnit.value === "lbs") {
+
+        weightInput.min = 22;
+        weightInput.max = 560;
+
+    }
+
+}
+
+weightUnit.addEventListener("change", updateWeightValidation);
+
+updateWeightValidation();
+
+</script>
+
+
+{% endblock %}

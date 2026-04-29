@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- HEADER -->
+    <h1 class="page-title">Health Report</h1>
+
+    <!-- SUMMARY CARD -->
+    <div class="card">
+        <h2>Basic Details</h2>
+        <p><strong>Age Category:</strong> {{ age_category }}</p>
+        <p><strong>BMI:</strong> {{ "%.1f" % bmi }}</p>
+    </div>
+
+    <!-- LIFESTYLE CARD -->
+    <div class="card">
+        <h2>Lifestyle Overview</h2>
+        <p><strong>Exercise:</strong> {{ exercise }}</p>
+        <p><strong>Smoking:</strong> {{ smoking }}</p>
+        <p><strong>Alcohol:</strong> {{ alcohol }}</p>
+        <p><strong>Fruits/day:</strong> {{ fruit }}</p>
+        <p><strong>Vegetables/day:</strong> {{ green }}</p>
+        <p><strong>Fried food/week:</strong> {{ fried }}</p>
+    </div>
+
+    <!-- RISK CARD -->
+    <div class="card">
+        <h2>Heart Risk Score</h2>
+
+        <div class="risk-box 
+            {% if heart_level == 'Low risk' %}low
+            {% elif heart_level == 'Medium risk' %}medium
+            {% else %}high{% endif %}">
+            
+            {{ heart_level }} ({{ risk_percent }}%)
+        </div>
+
+    </div>
+
+    <!-- WHY CARD -->
+    <div class="card">
+        <h2>Why this risk?</h2>
+        <ul>
+            {% for factor in risk_factors %}
+                <li>{{ factor }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- DOCTOR CARD -->
+    <div class="card">
+        <h2>Doctor Recommendation</h2>
+        <p>{{ consult_msg }}</p>
+    </div>
+
+    <!-- SUGGESTIONS CARD -->
+    <div class="card">
+        <h2>Personalized Suggestions</h2>
+
+        <ul>
+            {% for point in advice_points %}
+                <li>{{ point }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- FOOTER NOTE -->
+    <p class="disclaimer">
+        This tool is for educational purposes only and not a medical diagnosis.
+    </p>
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+    <a href="/history">
+        <button>View History</button>
+    </a>
+</div>
+
+
+{% endblock %}
